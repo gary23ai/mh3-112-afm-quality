@@ -8,8 +8,8 @@ label{display:block;color:var(--sub);font-size:14px;margin:20px 0 5px}select,but
 </style></head><body><main><header>ML for Microscopy Hackathon 3 &nbsp; / &nbsp; 1.12</header>
 <h1>Ranking AFM Scans and Learning to Detect Simulated Tip Broadening</h1><p>Guangyao Chen &nbsp;·&nbsp; Wenhao Yuan &nbsp; / &nbsp; 17 December 2026</p>
 <nav><a href="#explore">Explore the results ↓</a><a href="Paper.pdf?v=3">Paper</a><a href="https://github.com/gary23ai/mh3-112-afm-quality">Code and data sources</a></nav>
-<video controls playsinline preload="metadata" src="Presentation.mp4?v=3" aria-label="Narrated presentation, 118 seconds"><track kind="captions" src="Captions.vtt?v=3" label="English" srclang="en"></video>
-<nav><a href="Presentation.mp4?v=3">Download video</a><a href="Captions.srt?v=3" download>English subtitles</a><a href="https://github.com/gary23ai/mh3-112-afm-quality/tree/main/sprint">Reproduce the analysis</a></nav>
+<video controls playsinline preload="metadata" src="Presentation.mp4?v=4" aria-label="Narrated presentation, 118 seconds"><track kind="captions" src="Captions.vtt?v=3" label="English" srclang="en"></video>
+<nav><a href="Presentation.mp4?v=4">Download video</a><a href="Captions.srt?v=3" download>English subtitles</a><a href="https://github.com/gary23ai/mh3-112-afm-quality/tree/main/sprint">Reproduce the analysis</a></nav>
 <section id="explore"><div class="over">Interactive results &nbsp; / &nbsp; 1.12</div><h2>Which scan would you keep?</h2>
 <p>The original must rank strictly above every degraded candidate. The 40 underlying AFM pairs stay fixed. Only the simulated defects change.</p><label for="select">Select a test panel</label><select id="select"></select>
 <div id="metric"></div><div id="bars"></div><div id="samples"></div><div id="choice"></div><div id="outcome" aria-live="polite"></div><p><small>For a new field, inspect geometric distortion before accepting the winner. Run python sprint/callback.py to try the scoring interface without connecting a microscope.</small></p>
