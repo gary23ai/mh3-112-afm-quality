@@ -4,6 +4,8 @@ Guangyao Chen and Wenhao Yuan · ML for Microscopy Hackathon 3 · Challenge 1.12
 
 [Paper](https://gary23ai.github.io/mh3-112-afm-quality/Paper.pdf) · [Video with English captions](https://gary23ai.github.io/mh3-112-afm-quality/) · [Sources and data](SOURCES.md)
 
+[Run the scan callback and failure audit](sprint/README.md) with **python sprint/callback.py** and **python sprint/audit.py**. The callback scores paired arrays offline. In the mild six-way test, the combined score corrected 11 earlier errors and introduced one. Drift won seven of the 19 failed comparisons.
+
 ## Results in the revised paper
 
 Run **python revision/offline.py** with NumPy and SciPy to reconstruct Table 1 and the four operator comparisons in Figure 2. The check refits four ranking models from the included scalar measurements. It also verifies the original network normalizations against each training fold. No image downloads or pretrained models are needed for this check.
