@@ -1,0 +1,96 @@
+1
+00:00:01,042 --> 00:00:04,958
+Two scans can agree almost perfectly. Is that good news?
+
+2
+00:00:05,167 --> 00:00:09,917
+Smoothing can make them agree even as fine surface detail disappears.
+
+3
+00:00:10,083 --> 00:00:12,958
+We built a quality score to catch that mistake.
+
+4
+00:00:13,875 --> 00:00:19,000
+An atomic force microscope measures the silicon surface in both directions.
+
+5
+00:00:19,167 --> 00:00:24,167
+We align the forward and return passes and remove the trend along each row.
+
+6
+00:00:24,375 --> 00:00:28,417
+Then we compare the detail they share, frequency by frequency.
+
+7
+00:00:29,292 --> 00:00:34,250
+We estimate how much agreement could arise by chance using a shifted scan.
+
+8
+00:00:34,417 --> 00:00:39,042
+We weight the remaining information by image quality and signal to noise.
+
+9
+00:00:39,250 --> 00:00:43,125
+This penalizes artifacts such as stripes, drift and ringing.
+
+10
+00:00:44,000 --> 00:00:47,792
+Each original scan competed against six altered versions.
+
+11
+00:00:48,000 --> 00:00:52,042
+We counted a win only when the original ranked first on its own.
+
+12
+00:00:52,208 --> 00:00:57,500
+Twenty initial comparisons were followed by twenty more with the scoring rule fixed.
+
+13
+00:00:58,417 --> 00:01:03,292
+Simple correlation picked the original just once in forty comparisons.
+
+14
+00:01:03,458 --> 00:01:06,125
+Quality weighting raised that to thirty-eight.
+
+15
+00:01:06,333 --> 00:01:11,792
+The signal-to-noise term caught both remaining drift errors, for forty wins out of forty.
+
+16
+00:01:12,667 --> 00:01:15,792
+Can we also tell when the probe tip has broadened?
+
+17
+00:01:15,958 --> 00:01:21,167
+We trained eight small classifiers with a shared layer on simulated tip changes.
+
+18
+00:01:21,375 --> 00:01:24,750
+Each test held out every scan from one operator.
+
+19
+00:01:25,625 --> 00:01:32,958
+At five nanometers with readout noise, the network reached
+an area under the ROC curve of zero point eight one.
+
+20
+00:01:33,167 --> 00:01:36,750
+A simple morphological opening did slightly better.
+
+21
+00:01:36,917 --> 00:01:41,500
+That advantage persisted with two alternative simulated tip shapes.
+
+22
+00:01:42,417 --> 00:01:45,167
+One failure matters for real instruments.
+
+23
+00:01:45,333 --> 00:01:51,000
+Shared geometric distortion increased both rewards in eighteen of twenty tests.
+
+24
+00:01:51,208 --> 00:01:56,292
+We would pair the score with a geometry check and validate tip wear on real probes.
