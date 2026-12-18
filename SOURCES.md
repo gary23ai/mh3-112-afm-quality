@@ -6,7 +6,7 @@
 
 Place the 40 original .nhf files in one flat input directory. Use the supplied silicon scans only. The quality calculation in src/afmq/api.py takes aligned trace and retrace heights in nm. The ranking experiment in src/panels.py uses an operator-excluded reference. The first panel follows the original selection and the second uses the remaining scans in the same operator groups. In results/v5/paired.csv, reward is v3 and reward_v5 is the SNR-weighted variant. The supplied closed_loop.csv contains earlier team simulations needed only by an auxiliary bootstrap. No claim about instrument control depends on that table.
 
-We developed this project during the hackathon, 15–17 December 2026. The supplied measurements and the published methods cited here predate this analysis. We used no external pretrained model for inference.
+We developed this project during the hackathon, 15–17 December 2026. The supplied measurements and the published methods cited here predate this analysis. The primary scoring and paired-pass methods use no external checkpoint. The additional frozen-feature comparison uses the DINOv2 ViT-S/14 checkpoint credited below.
 
 Wenhao Yuan developed the main implementation. Guangyao Chen coordinated the independent replay and additional checks.
 
@@ -14,10 +14,18 @@ Wenhao Yuan developed the main implementation. Guangyao Chen coordinated the ind
 
 The numerical environment is recorded in requirements.txt. We used [NumPy](https://doi.org/10.1038/s41586-020-2649-2) and [SciPy](https://doi.org/10.1038/s41592-019-0686-2) for numerical operations. Additional packages in the shared CPU environment include [Matplotlib](https://matplotlib.org/), [pandas](https://pandas.pydata.org/), [scikit-image](https://scikit-image.org/), [scikit-learn](https://scikit-learn.org/), [h5py](https://www.h5py.org/), [igor2](https://pypi.org/project/igor2/), [tifffile](https://pypi.org/project/tifffile/) and [imagecodecs](https://pypi.org/project/imagecodecs/). No third-party package binaries are bundled.
 
-## Learning experiment
+## Initial learning experiment
 
 For a simulated 5 nm dilation with added readout noise, mean operator-held-out ROC AUC was 0.810 for the small shared network, 0.796 for logistic regression and 0.827 for a morphological opening residual. The residual reached 1.000 without added noise. We keep it as a diagnostic and retain the SNR-weighted score for ranking.
 
 Run python check_learning.py for a quick check of the archived learning results, using only the standard library. See [the implementation, controls and limitations](extension/README.md). Run bash learn.sh with the same data path after the main analysis.
 
 The small neural comparison is inspired by [Gorishniy, Kotelnikov and Babenko, TabM, ICLR 2025](https://openreview.net/pdf/bebc365e6ad7a313ae48f559c61d88dcf595c492.pdf). Our NumPy implementation uses eight members with a shared 16-unit projection, trainable input and hidden gains, tanh nonlinearities and separate readouts. A one-member version and logistic regression serve as controls. Network probabilities are averaged across three random initializations. A finite-difference check exercises every type of trainable parameter. We trained from scratch without a published checkpoint.
+
+## Paired-pass and ranking revision
+
+[Table 1](revision/records/blend.csv) records strict per-scan wins for the initial score, a regularized pairwise logistic ranker and their candidate-set combination. The feature matrices in revision/records/ are derived from the Nanosurf challenge scans and team-generated perturbations. [Figure 2](revision/records/morph-matched.json) uses four operator-level AUCs from [matched observations](revision/records/control_check.csv). The [reproduction guide](revision/README.md) explains the split, additional perturbations and sensitivity checks.
+
+The optional frozen-feature experiment uses Meta's [DINOv2 ViT-S/14 backbone without registers](https://github.com/facebookresearch/dinov2), described by [Oquab et al.](https://arxiv.org/abs/2304.07193) and pretrained on LVD-142M according to the [model card](https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md). The team implemented the readout with [PyTorch](https://pytorch.org/) and compared the frozen features against the paired diagnostic. No third-party checkpoint is distributed here.
+
+The [checkpoint](https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth) is named dinov2_vits14_pretrain.pth. Its SHA-256 is b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9.

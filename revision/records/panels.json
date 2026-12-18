@@ -1,0 +1,65 @@
+{
+  "operators": 4,
+  "cross_operator_pairs": 576,
+  "max_cross_operator_r": 0.05565347663192895,
+  "max_cross_panel_r": 0.9030616503893232,
+  "strong_pairs": 18,
+  "strong_later_scans": [
+    "Albert_A_2.nhf",
+    "Albert_B_4.nhf",
+    "Albert_C_7.nhf",
+    "Bob_A_24.nhf",
+    "Bob_C_4.nhf",
+    "Clara_A_2.nhf",
+    "Clara_B_4.nhf",
+    "Clara_C_7.nhf",
+    "Diana_A_2.nhf",
+    "Diana_B_4.nhf",
+    "Diana_C_7.nhf"
+  ],
+  "ranking": {
+    "baseline": {
+      "all": [
+        1,
+        40
+      ],
+      "second": [
+        1,
+        20
+      ],
+      "no_strong_match": [
+        0,
+        9
+      ]
+    },
+    "reward": {
+      "all": [
+        38,
+        40
+      ],
+      "second": [
+        19,
+        20
+      ],
+      "no_strong_match": [
+        8,
+        9
+      ]
+    },
+    "reward_v5": {
+      "all": [
+        40,
+        40
+      ],
+      "second": [
+        20,
+        20
+      ],
+      "no_strong_match": [
+        9,
+        9
+      ]
+    }
+  },
+  "verified_centers_and_scales": 12
+}

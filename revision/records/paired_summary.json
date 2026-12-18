@@ -1,0 +1,178 @@
+{
+  "matched": {
+    "reference": 0.8271484375,
+    "new": 0.8984375,
+    "differences": [
+      0.046875,
+      0.11328125,
+      0.03125,
+      0.09375
+    ],
+    "sign_flip_two_sided": 0.125
+  },
+  "fresh1": {
+    "reference": 0.828125,
+    "new": 0.869140625,
+    "differences": [
+      0.015625,
+      0.0859375,
+      -0.03125,
+      0.09375
+    ],
+    "sign_flip_two_sided": 0.375
+  },
+  "fresh0.75": {
+    "reference": 0.921875,
+    "new": 0.962890625,
+    "differences": [
+      -0.03125,
+      0.1171875,
+      -0.015625,
+      0.09375
+    ],
+    "sign_flip_two_sided": 0.5
+  },
+  "fresh1.5": {
+    "reference": 0.640625,
+    "new": 0.7490234375,
+    "differences": [
+      0.1875,
+      0.10546875,
+      0.03125,
+      0.109375
+    ],
+    "sign_flip_two_sided": 0.125
+  },
+  "orig5no": {
+    "reference": 1.0,
+    "new": 0.9921875,
+    "differences": [
+      -0.015625,
+      0.0,
+      -0.015625,
+      0.0
+    ],
+    "sign_flip_two_sided": 0.5
+  },
+  "orig20no": {
+    "reference": 1.0,
+    "new": 1.0,
+    "differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sign_flip_two_sided": 1.0
+  },
+  "orig20noise": {
+    "reference": 1.0,
+    "new": 1.0,
+    "differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sign_flip_two_sided": 1.0
+  },
+  "ellipse": {
+    "reference": 0.8818359375,
+    "new": 0.9638671875,
+    "differences": [
+      0.125,
+      0.109375,
+      0.03125,
+      0.0625
+    ],
+    "sign_flip_two_sided": 0.125
+  },
+  "cone": {
+    "reference": 0.9814453125,
+    "new": 1.0,
+    "differences": [
+      0.0,
+      0.04296875,
+      0.0,
+      0.03125
+    ],
+    "sign_flip_two_sided": 0.5
+  },
+  "blindA": {
+    "reference": 0.8232421875,
+    "new": 0.892578125,
+    "differences": [
+      0.03125,
+      0.10546875,
+      0.046875,
+      0.09375
+    ],
+    "sign_flip_two_sided": 0.125
+  },
+  "blindB": {
+    "reference": 0.828125,
+    "new": 0.9013671875,
+    "differences": [
+      0.109375,
+      0.16796875,
+      -0.0625,
+      0.078125
+    ],
+    "sign_flip_two_sided": 0.25
+  },
+  "blindC": {
+    "reference": 0.8251953125,
+    "new": 0.892578125,
+    "differences": [
+      0.109375,
+      0.08203125,
+      -0.015625,
+      0.09375
+    ],
+    "sign_flip_two_sided": 0.25
+  },
+  "common": {
+    "reference": 0.8115234375,
+    "new": 0.890625,
+    "differences": [
+      0.03125,
+      0.17578125,
+      0.046875,
+      0.0625
+    ],
+    "sign_flip_two_sided": 0.125
+  },
+  "blind20": {
+    "reference": 1.0,
+    "new": 1.0,
+    "differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sign_flip_two_sided": 1.0
+  },
+  "tilt": {
+    "reference": 1.0,
+    "new": 1.0,
+    "differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sign_flip_two_sided": 1.0
+  },
+  "blind_average": {
+    "reference": 0.8255208333333334,
+    "new": 0.8955078125,
+    "differences": [
+      0.08333333333333337,
+      0.11848958333333326,
+      -0.01041666666666663,
+      0.08854166666666663
+    ],
+    "sign_flip_two_sided": 0.25
+  }
+}

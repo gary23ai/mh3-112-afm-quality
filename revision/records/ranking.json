@@ -1,0 +1,135 @@
+{
+  "Albert": {
+    "w": 7.509759702793521,
+    "n": 8,
+    "seven_way": 8,
+    "sweep": [
+      {
+        "wins": 0,
+        "failure": {
+          "stripes": 1,
+          "ringing": 7
+        }
+      },
+      {
+        "wins": 4,
+        "failure": {
+          "stripes": 4
+        }
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      }
+    ]
+  },
+  "Bob": {
+    "w": 5.699104114127306,
+    "n": 16,
+    "seven_way": 16,
+    "sweep": [
+      {
+        "wins": 5,
+        "failure": {
+          "drift": 7,
+          "stripes": 4
+        }
+      },
+      {
+        "wins": 13,
+        "failure": {
+          "stripes": 1,
+          "drift": 2
+        }
+      },
+      {
+        "wins": 16,
+        "failure": {}
+      },
+      {
+        "wins": 16,
+        "failure": {}
+      },
+      {
+        "wins": 16,
+        "failure": {}
+      }
+    ]
+  },
+  "Clara": {
+    "w": 6.553780553480892,
+    "n": 8,
+    "seven_way": 8,
+    "sweep": [
+      {
+        "wins": 0,
+        "failure": {
+          "tip": 3,
+          "stripes": 3,
+          "drift": 2
+        }
+      },
+      {
+        "wins": 0,
+        "failure": {
+          "stripes": 8
+        }
+      },
+      {
+        "wins": 3,
+        "failure": {
+          "stripes": 5
+        }
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      }
+    ]
+  },
+  "Diana": {
+    "w": 10.870599509745858,
+    "n": 8,
+    "seven_way": 8,
+    "sweep": [
+      {
+        "wins": 0,
+        "failure": {
+          "tip": 3,
+          "drift": 2,
+          "stripes": 3
+        }
+      },
+      {
+        "wins": 1,
+        "failure": {
+          "stripes": 7
+        }
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      },
+      {
+        "wins": 8,
+        "failure": {}
+      }
+    ]
+  }
+}

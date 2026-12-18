@@ -1,0 +1,326 @@
+{
+  "files": [
+    [
+      "Albert_A_1.nhf",
+      "0d66f8ec5e98bd0e1ca002090e182d287ff2cd604abbfe7e8370a7a55c36a585"
+    ],
+    [
+      "Albert_A_2.nhf",
+      "fb1dc8851d1450a76967f792dbaba4bea8295b2f7d6f408949796682da6b32d6"
+    ],
+    [
+      "Albert_B_3.nhf",
+      "39522afa9acb87395a82fed20e091f4bef025544f8c84dfc2ab311b19c502768"
+    ],
+    [
+      "Albert_B_4.nhf",
+      "b1f02b8a5b1e70f2c93b12e7d3652cecc3da3de95e757f4976cbd26e9ebcd21c"
+    ],
+    [
+      "Albert_B_5.nhf",
+      "749fdcdfbd774d4d0087266c23c432d8190b0c9be674b1d8f176a5128471f732"
+    ],
+    [
+      "Albert_C_6.nhf",
+      "92d756b06264e9463561003d8e57c3b5fbaf403fe6b06f312e35420931239a77"
+    ],
+    [
+      "Albert_C_7.nhf",
+      "36fce18797c5c0dba6bc93b36698fa628ab94cca87126a0e350cd65b34a0c6ad"
+    ],
+    [
+      "Albert_C_8.nhf",
+      "57c842320fc8ff3a00c5cf0e643ff88e80aa42f3a4fad9c63b1ed43e09d04acf"
+    ],
+    [
+      "Bob_A_1.nhf",
+      "646de9fe628b7cb7181887434d9984d6ddf3c1fde385fb09967ae2efcd7f3b44"
+    ],
+    [
+      "Bob_A_19.nhf",
+      "322c4e45be32286616076a0aefd248ace6360baf873ca8baca3825ebdcc2b2a5"
+    ],
+    [
+      "Bob_A_24.nhf",
+      "4e3a6dc7b23c8763ce44cc32756694b33dd36b46515603b1208848c615ce2b67"
+    ],
+    [
+      "Bob_A_6.nhf",
+      "00f9a5060f34df56c1a653e356a14e39081ca3d7966c121c223f5aded93f0e46"
+    ],
+    [
+      "Bob_B_2.nhf",
+      "9236c4eb24ee1f7b20c64933c4a60f293db7476a87fb55f175c15313689e1722"
+    ],
+    [
+      "Bob_B_20.nhf",
+      "58dc854ca211e076f842349c9d51a8c25f498ca15bc148f571acc32aa0d8e5b8"
+    ],
+    [
+      "Bob_B_21.nhf",
+      "f3729aa3317318d16aa06559870bdd279dde11945911763bee8fb19e81c5f417"
+    ],
+    [
+      "Bob_B_25.nhf",
+      "6c4521248afe32255b6c2612fce8a3634e03e50f524534c0aba9302258b350ef"
+    ],
+    [
+      "Bob_B_3.nhf",
+      "c87f1f072599a1fd33047937656fa4bf9c93f5822cb00ae360c0fa184f63b82d"
+    ],
+    [
+      "Bob_B_7.nhf",
+      "82262bef3f2016d130cca5327ce351eb365d11f153257b1d7514903f13bae704"
+    ],
+    [
+      "Bob_C_22.nhf",
+      "74cb0480b6c0ba54c06575b1bbb489c8d0bcaf0b07b3f6f83dbceafddaff214c"
+    ],
+    [
+      "Bob_C_23.nhf",
+      "6c5545a495eca18748e79c2b58acc8f02616f9112cedf0bc81b2679a8b100e21"
+    ],
+    [
+      "Bob_C_26.nhf",
+      "9b10495f580b3ac5a819ec64f08ec8ab37be0d1546888b575407af75ccfddbc9"
+    ],
+    [
+      "Bob_C_4.nhf",
+      "3b2fd610927b52dd1aec5076cf9ff84506aa20f7a0f9fdcdb7a2993e2a8a5c63"
+    ],
+    [
+      "Bob_C_5.nhf",
+      "cf50bdfd975c01485baa569e6d851a6ece7e00fb89b991d58fd9b3fd8dacd5cd"
+    ],
+    [
+      "Bob_C_8.nhf",
+      "b40aebaafac14be81c0ade3263d2ffe4d7c4bef5468e1fde399b83f7bf26f3dd"
+    ],
+    [
+      "Clara_A_1.nhf",
+      "79dbb9ac5a86799d124c2990af5bd88486e0d9c9a23e223bdd0d561ea4ad3cc9"
+    ],
+    [
+      "Clara_A_2.nhf",
+      "1cae2acf588544472e394751caca1a9b6e9dd68557f299dd6290c1b0052f166a"
+    ],
+    [
+      "Clara_B_3.nhf",
+      "dd42ecb7793f2ede1e857f03786b82f53075cfa3eff284f3a1098e9fa43b1012"
+    ],
+    [
+      "Clara_B_4.nhf",
+      "c5889a86b7dfe436ac7133f2ed3c21ffea50702ad6549a9d1cac124de1951035"
+    ],
+    [
+      "Clara_B_5.nhf",
+      "b462cd9eb63bfb33e016cb5bee1ea138169101f230872fc8adfa94f94ef46764"
+    ],
+    [
+      "Clara_C_6.nhf",
+      "e3c1a4ca5effc6c09eeb86959ce86c1485246df762bf547ebe86356291af0a3e"
+    ],
+    [
+      "Clara_C_7.nhf",
+      "e6405559817666dab95f3c7a7d9f2539dbb76c31cbe0ac7970631449eb70a62b"
+    ],
+    [
+      "Clara_C_8.nhf",
+      "d6b9b21fe2c7adbee7cca35aa1f3979473c20f0b8f06b8499ae9c2d782e2003f"
+    ],
+    [
+      "Diana_A_1.nhf",
+      "56c18e1e7bc5be002df0be3f5146ee9d3780c96e6353e4665ae0ad044eb5db51"
+    ],
+    [
+      "Diana_A_2.nhf",
+      "f854bfa5bc236847b3cdf5846e7a7b5475db7604e9ec44f96ea3535fa6bff49e"
+    ],
+    [
+      "Diana_B_3.nhf",
+      "9cbf2241c1405c3388deee701c5605b9d1db8634b135b26c3eacaabd6af2fa5d"
+    ],
+    [
+      "Diana_B_4.nhf",
+      "a503c1c861590cc004e8f41a700924545ef9be9231b45fbce59a95187914ddb0"
+    ],
+    [
+      "Diana_B_5.nhf",
+      "4a681d0ce88e667c98fb71d048092b796ddd0dbad0104236443348690cf48ae1"
+    ],
+    [
+      "Diana_C_6.nhf",
+      "1f39998cdeb4e58f57cad0d3dec90ed17b0f3be25b029a1b260a473c57ecc087"
+    ],
+    [
+      "Diana_C_7.nhf",
+      "f33e415bf730720ea9576eebb0f7337baeb7f920b97548a050c8b2af3904714b"
+    ],
+    [
+      "Diana_C_8.nhf",
+      "7ae71091eb0267ffb64321aae87bbd765855dfec8c5fb3bf94684652cc414e69"
+    ]
+  ],
+  "metadata": [
+    {
+      "file": "Albert_A_1.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_A_2.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_B_3.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_B_4.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_B_5.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_C_6.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_C_7.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Albert_C_8.nhf",
+      "created": "2025-11-07"
+    },
+    {
+      "file": "Bob_A_1.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_A_19.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_A_24.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_A_6.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_B_2.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_B_20.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_B_21.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_B_25.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_B_3.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_B_7.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_C_22.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_C_23.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_C_26.nhf",
+      "created": "2025-11-11"
+    },
+    {
+      "file": "Bob_C_4.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_C_5.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Bob_C_8.nhf",
+      "created": "2025-11-10"
+    },
+    {
+      "file": "Clara_A_1.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_A_2.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_B_3.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_B_4.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_B_5.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_C_6.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_C_7.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Clara_C_8.nhf",
+      "created": "2025-11-14"
+    },
+    {
+      "file": "Diana_A_1.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_A_2.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_B_3.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_B_4.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_B_5.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_C_6.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_C_7.nhf",
+      "created": "2025-11-12"
+    },
+    {
+      "file": "Diana_C_8.nhf",
+      "created": "2025-11-12"
+    }
+  ]
+}

@@ -4,6 +4,24 @@ Guangyao Chen and Wenhao Yuan · ML for Microscopy Hackathon 3 · Challenge 1.12
 
 [Paper](https://gary23ai.github.io/mh3-112-afm-quality/Paper.pdf) · [Video with English captions](https://gary23ai.github.io/mh3-112-afm-quality/) · [Sources and data](SOURCES.md)
 
+## Results in the revised paper
+
+Run **python revision/offline.py** with NumPy and SciPy to reconstruct Table 1 and the four operator comparisons in Figure 2. The check refits four ranking models from the included scalar measurements. It also verifies the original network normalizations against each training fold. No image downloads or pretrained models are needed for this check.
+
+| Candidate set | SNR score | Learned ranker | Equal-weight combination |
+| --- | ---: | ---: | ---: |
+| Fixed, seven choices | 40/40 | 39/40 | 40/40 |
+| Intermediate, six choices | 14/40 | 24/40 | 28/40 |
+| Mild, six choices | 11/40 | 24/40 | 21/40 |
+
+Use the SNR score to assess one scan. When comparing repeat candidates for the same field, the optional learned utility helps distinguish mild defects. The mild examples were generated after choosing the combination. All three comparisons reuse 40 silicon scans.
+
+For a separate diagnostic, averaging registered forward and return passes before morphological opening raised mean operator-level ROC AUC from 0.827 to 0.898 for simulated 5 nm tip broadening with noise. This result concerns synthetic changes to the tip geometry. It does not estimate wear on an instrument.
+
+[Revision methods, limitations and regeneration instructions](revision/README.md) · [Paired diagnostic](revision/paired_control.py) · [Ranker](revision/pairwise_ranker.py)
+
+## Initial study
+
 An AFM quality score based on repeatable spatial information
 
 Smoothing a silicon scan can raise the correlation between passes while removing detail. A quality-weighted information score ranked the original first in 38 of 40 comparisons. Adding a signal-to-noise term corrected two drift errors. Both scores still missed geometric distortion.
@@ -32,13 +50,13 @@ The last step runs the analysis and checks the regenerated measurements. Use "py
 
 ## Provenance
 
-We developed this project during the hackathon, 15–17 December 2026. The supplied measurements and the published methods cited here predate this analysis. We used no external pretrained model for inference.
+We developed this project during the hackathon, 15–17 December 2026. The supplied measurements and the published methods cited here predate this analysis. The primary scoring and paired-pass methods use no external checkpoint. The additional frozen-feature comparison uses the DINOv2 ViT-S/14 checkpoint credited in [SOURCES.md](SOURCES.md).
 
 Wenhao Yuan developed the main implementation. Guangyao Chen coordinated the independent replay and additional checks.
 
 The analysis can be checked offline using the bundled results. Python dependencies appear in requirements.txt. Code and data credits are in SOURCES.md.
 
-## Learning experiment
+## Initial learning experiment
 
 For a simulated 5 nm dilation with added readout noise, mean operator-held-out ROC AUC was 0.810 for the small shared network, 0.796 for logistic regression and 0.827 for a morphological opening residual. The residual reached 1.000 without added noise. We keep it as a diagnostic and retain the SNR-weighted score for ranking.
 

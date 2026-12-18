@@ -1,0 +1,42 @@
+\input{style}
+\first{1.12}{Ranking AFM Scans and Learning to Detect Simulated Tip Broadening}{A smoother atomic force microscopy (AFM) image can agree better with its retrace while losing surface detail. We rank silicon scans using spectral information and a learned preference over matched degradations. Combining these scores retained 40 of 40 original images in seven-way tests and improved selection from 11 to 21 of 40 in a milder six-way test. For a separate diagnostic, averaging aligned passes before morphological opening raised mean AUC for noisy 5 nm simulated broadening from 0.827 to 0.898. We evaluate each operator separately and examine which gains survive changes in noise and registration.}
+\secx{1\quad Introduction}
+Selecting a scan requires distinguishing repeatable surface detail from noise, drift and correlated distortions. A scalar score can order candidates, but a low value does not identify the cause. We use the two passes that an AFM already records to test for loss of fine structure from tip broadening. The diagnostic is independent of the ranking rule.
+\concept{Tip diagnostic. After reversing the retrace columns we register the two passes, average their heights and measure the detail removed by a parabolic opening. The profiles illustrate the operation.}
+\secx{2\quad Methods}
+\partx{Quality score}We detrend rows of 40 silicon scan pairs~\cite{data} and estimate coherence using Hann-windowed $60\times60$ tiles~\cite{welch}. A 25-row displacement provides a null estimate. For the square root $g_k$ of corrected coherence above the power floor and $1/30$ cycles per pixel, we compute
+\begin{equation}
+ I=(100/60)^2\sum_k\log_2[1+\min(10^3,g_k/(1-g_k))],\qquad
+ R_s=\frac{IQ}{100}\left(\frac{s}{1+s}\right)^8 .
+\end{equation}
+Here $s$ is the linear ratio of repeatable to residual power. The quality factor $Q$ ranges from 0 to 100 and penalizes noise, stripes, broadening, drift and ringing relative to other operators. A low ratio suppresses the contribution of weakly coherent bins. The score is intended for same-field comparisons at fixed pixel spacing.
+\partx{Tip diagnostic}We find the horizontal shift within $\pm5$ pixels that maximizes normalized bandpass agreement on alternate rows. We level, crop and average both passes and smooth with a Gaussian of width 0.7 pixels. We divide the root mean square opening residual by the image standard deviation. A lower value indicates less detail below the 10 nm parabolic probe scale~\cite{morph}.
+\nextpage
+\partx{Pairwise ranking}We standardize 27 spectral, shape and consistency features using training originals and apply the inverse hyperbolic sine. For each matched original and corruption, we form a unit vector $d$ along their feature difference. We minimize $\sum_d\log(1+\exp(-w^\top d))+\|w\|^2/2$. At inference we add the within-set standardized scores of $R_s$ and the linear ranker with equal weights. Only $R_s$ is needed to score an isolated pair.
+\secx{3\quad Experiments}
+\partx{Protocol}We hold out each of four operators in turn (8, 16, 8 and 8 scans). The ranker learns from two severity levels on the other three operators. Each candidate set contains a single original. Noise, simulated tip dilation, drift, ringing and stripes produce five alternatives. The fixed seven-way test also includes acquisition blur. Only a unique first place counts. We selected the combination after examining the first two rows of Table 1 and then generated 200 more mild corruptions with fresh random seeds.
+\tcap{1}{Originals selected out of 40. Every row reuses the same 40 acquisitions.}
+{\centering\small\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Candidate set & Spectral $R_s$ & Pairwise & Combined\\\midrule
+Fixed, seven choices & \textbf{40}&39&\textbf{40}\\
+Intermediate, six choices &14&24&\textbf{28}\\
+Mild, six choices after freezing &11&\textbf{24}&21\\\bottomrule
+\end{tabular*}\par}
+\partx{Dependence between scans}The two original panels share operators. Eleven of the last 20 scans correlated above 0.5 with an earlier scan after translation. All nine remaining originals won the fixed test. The exponent 8 used unlabeled statistics from 16 scans. Re-estimating it without the test operator gave exponents from 5.70 to 10.87 and preserved all 40 wins. Shared creep or bow still raised the reward in 18 of 20 medium-severity tests.
+\partx{Diagnostic controls}We add the same readout noise to each original and its simulated dilation. A TabM-inspired classifier~\cite{tabm} shares a 16-unit projection of ten features across eight heads. We train on 10 and 40 nm dilations at noise multipliers 0.5 and 1.5 for 90 AdamW steps~\cite{adamw} and average three seeds. All 12 fits use training-fold normalization. For the frozen DINOv2 control~\cite{dino}, a ridge model combines image features from a downsampled $448\times448$ trace crop with the ten features.
+\plot{Opening residual at 5 nm with unit readout noise. Each point compares originals and dilations within one operator. The four operators contribute equally to mean ROC AUC.}
+\partx{What helps?}Mean AUC was 0.719 for DINOv2 fusion, 0.810 for the network, 0.827 for trace opening and 0.898 for aligned opening. Across three new noise draws the last two averaged 0.826 and 0.896 (two-sided operator sign-flip $p=0.25$). Averaging without registration reached 0.903. With noise correlation 0.6, registration improved averaging from 0.785 to 0.891. Without added noise, trace opening already scored 1.000 versus 0.992 for the aligned pair.
+\partx{Alternative tip shapes}At 5 nm with unit readout noise, paired opening improved AUC from 0.882 to 0.964 for an elliptical paraboloid and from 0.981 to 1.000 for a rounded cone. These tests change the simulated shape while retaining the original silicon surfaces.
+\secx{4\quad Discussion}
+We favor the combined ranking for varied candidate sets and the paired diagnostic for noisy scans. Pairwise ranking alone won more mild cases. Opening and simulated dilation share a geometric model, and four operators give little precision. Independent measurements of tip wear on new materials are needed to validate this diagnostic.
+\refs
+\input{1.12-data}
+\bibitem{welch} P. D. Welch. \href{https://doi.org/10.1109/TAU.1967.1161901}{The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms}. \textit{IEEE Trans. Audio Electroacoust.}, 15, 70--73, 1967.
+\bibitem{morph} J. S. Villarrubia. \href{https://doi.org/10.6028/jres.102.030}{Algorithms for scanned probe microscope image simulation, surface reconstruction, and tip estimation}. \textit{J. Res. NIST}, 102, 425--454, 1997.
+\input{tabm}
+\input{adamw}
+\bibitem{dino} M. Oquab et al. \href{https://arxiv.org/abs/2304.07193}{DINOv2: Learning robust visual features without supervision}. \textit{Transactions on Machine Learning Research}, 2024. \href{https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md}{ViT-S/14 model card}.
+\finish
+
+
+
